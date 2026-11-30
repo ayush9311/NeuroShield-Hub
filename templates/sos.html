@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}SOS • NeuroShield Hub{% endblock %}
+
+{% block content %}
+<section class="glass sos-page fade-up">
+    <div class="sos-header">
+        <div>
+            <span class="eyebrow">EMERGENCY SUPPORT MODE</span>
+            <h1>Immediate Support</h1>
+<p>
+    {% if session.get('admin_logged_in') %}
+        Admin emergency support mode.
+    {% else %}
+        Your latest recorded state: <strong>{{ latest_label }}</strong>
+    {% endif %}
+</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=1000&q=85" alt="Emergency support illustration" class="sos-main-image floating-card">
+    </div>
+
+    <div class="sos-grid">
+        <div class="sos-card card-hover">
+            <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=1000&q=85" alt="Immediate action">
+            <h3>Do this right now</h3>
+            <ul class="clean-list">
+                <li>Pause non-urgent tasks</li>
+                <li>Drink water and breathe slowly</li>
+                <li>Move to a calmer environment</li>
+                <li>Do not stay isolated if you feel overwhelmed</li>
+            </ul>
+        </div>
+
+        <div class="sos-card card-hover">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=85" alt="Talk to someone">
+            <h3>Talk to someone</h3>
+            <ul class="clean-list">
+                <li>Trusted friend or classmate</li>
+                <li>Parent or sibling</li>
+                <li>Teacher, mentor, or counselor</li>
+                <li>College support staff</li>
+            </ul>
+        </div>
+
+        <div class="sos-card card-hover">
+            <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85" alt="Helplines">
+            <h3>Helpful helplines</h3>
+            <ul class="clean-list">
+                <li>Kiran Mental Health Helpline: 1800-599-0019</li>
+                <li>Emergency: 112</li>
+                <li>College counselor / campus support</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="page-enter glass contact-panel lower-gap">
+        <div class="panel-head">
+            <div>
+                <h2>Emergency Contact</h2>
+                <p class="muted">Save one trusted emergency contact for quick SOS support.</p>
+            </div>
+        </div>
+
+        <form method="POST" class="form-grid">
+            <input type="hidden" name="action" value="save_contact">
+
+            <div class="field">
+                <label>Contact Name</label>
+                <input type="text" name="contact_name" value="{{ contact.contact_name if contact else '' }}" required>
+            </div>
+
+            <div class="field">
+                <label>Relation</label>
+                <input type="text" name="relation" value="{{ contact.relation if contact else '' }}" placeholder="Friend / Parent / Mentor">
+            </div>
+
+            <div class="field">
+                <label>Phone</label>
+                <input type="text" name="contact_phone" value="{{ contact.contact_phone if contact else '' }}" required>
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" name="contact_email" value="{{ contact.contact_email if contact else '' }}">
+            </div>
+
+            <div class="full-span">
+                <button type="submit" class="btn secondary animated-btn">Save Contact</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="glass contact-panel lower-gap pulse-alert">
+        <div class="panel-head">
+            <div>
+                <h2>Send Emergency Alert</h2>
+                <p class="muted">
+    {% if session.get('admin_logged_in') %}
+        Send an emergency notification to your saved contact.
+    {% else %}
+        Send an emergency notification to your saved contact.
+    {% endif %}
+</p>
+            </div>
+        </div>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="send_alert">
+            <button type="submit" class="btn primary animated-btn">Send Alert</button>
+        </form>
+    </section>
+
+    <section class="glass contact-panel lower-gap">
+        <div class="panel-head">
+            <div>
+                <h2>Recent Alert Activity</h2>
+                <p class="muted">Latest emergency support actions.</p>
+            </div>
+        </div>
+
+        {% if alerts %}
+            <div class="entry-list">
+                {% for alert in alerts %}
+                <div class="entry-card">
+                    <div class="entry-top">
+                        <strong>{{ alert.contact_name }}</strong>
+                        <span class="tag">{{ alert.status }}</span>
+                    </div>
+                    <div class="entry-meta">
+                        <span>{{ alert.contact_phone }}</span>
+                        <span>{{ alert.contact_email }}</span>
+                        <span>{{ alert.created_at[:16] }}</span>
+                    </div>
+                    <p class="journal-preview">{{ alert.alert_message }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">No alert history yet.</p>
+        {% endif %}
+    </section>
+</section>
+{% endblock %}

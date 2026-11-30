@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Mood Calendar • NeuroShield Hub{% endblock %}
+
+{% block content %}
+<section class="page-enter page-head glass">
+    <div>
+        <span class="eyebrow">MOOD CALENDAR</span>
+        <h1>Your Check-In History</h1>
+        <p>A simple visual history of your recorded wellbeing states.</p>
+    </div>
+</section>
+
+<section class="glass calendar-panel">
+    {% if rows %}
+    <div class="calendar-list">
+        {% for row in rows %}
+        <div class="calendar-row {% if row.risk_label == 'Low' %}risk-low{% elif row.risk_label == 'Moderate' %}risk-moderate{% else %}risk-high{% endif %}">
+            <div>
+                <strong>{{ row.day }}</strong>
+                <p>Mood: {{ row.mood_score }}/10 | Stress: {{ row.stress_score }}/10 | Energy: {{ row.energy_score }}/10</p>
+            </div>
+            <span class="tag">{{ row.risk_label }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">No check-in history yet. Submit an assessment to populate your calendar.</p>
+    {% endif %}
+</section>
+{% endblock %}

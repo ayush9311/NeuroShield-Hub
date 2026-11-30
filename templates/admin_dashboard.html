@@ -1,0 +1,642 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard • NeuroShield Hub{% endblock %}
+
+{% block content %}
+
+<!-- ================= ADMIN HEADER ================= -->
+
+<section class="page-enter page-head glass">
+    <div>
+        <span class="eyebrow">ADMIN ANALYTICS</span>
+        <h1>Institution Wellness Overview</h1>
+        <p>Prototype analytics for counselors, institutions, and admin monitoring.</p>
+    </div>
+
+    <div>
+        <a href="{{ url_for('admin_logout') }}" class="btn primary">
+            Logout
+        </a>
+    </div>
+</section>
+
+
+<!-- ================= SUMMARY CARDS ================= -->
+
+<section class="summary-grid">
+
+    <div class="glass summary-card">
+        <span>Total Users</span>
+        <strong>{{ total_users }}</strong>
+    </div>
+
+    <div class="glass summary-card">
+        <span>Total Entries</span>
+        <strong>{{ total_entries }}</strong>
+    </div>
+
+    <div class="glass summary-card">
+        <span>High Risk Entries</span>
+        <strong>{{ high_risk }}</strong>
+    </div>
+
+    <div class="glass summary-card">
+        <span>Moderate Risk Entries</span>
+        <strong>{{ moderate_risk }}</strong>
+    </div>
+
+</section>
+
+
+<!-- ================= CHARTS SECTION ================= -->
+
+<section class="dashboard-grid admin-dashboard">
+
+    <!-- ENTRY VOLUME TREND -->
+
+    <div class="glass chart-panel">
+
+        <div class="panel-head">
+            <div>
+                <h2>Entry Volume Trend</h2>
+                <p class="muted">Daily overall check-in volume.</p>
+            </div>
+        </div>
+
+        {% if trend_labels and trend_values and (trend_values|max) > 0 %}
+
+            {% set max_value = trend_values|max %}
+
+            <div class="admin-static-chart"
+                 role="img"
+                 aria-label="Bar chart showing daily assessment check-in volume">
+
+                <div class="admin-chart-y-label">
+                    Number of check-ins
+                </div>
+
+                <div class="admin-chart-plot">
+
+                    <div class="admin-chart-y-ticks" aria-hidden="true">
+                        <span>{{ max_value }}</span>
+                        <span>{{ (max_value / 2)|round(0, 'ceil')|int }}</span>
+                        <span>0</span>
+                    </div>
+
+                    <div class="admin-chart-bars">
+
+                        {% for label in trend_labels %}
+
+                            {% set value = trend_values[loop.index0] %}
+
+                            {% set bar_height = ((value / max_value) * 200)|int %}
+
+                            <div class="admin-chart-bar-column"
+                                 title="{{ label }}: {{ value }} check-in(s)">
+
+                                <strong class="admin-chart-value">
+                                    {{ value }}
+                                </strong>
+
+                                <div class="admin-chart-bar-track">
+
+                                    <div class="admin-chart-bar"
+                                         data-height="{{ bar_height }}">
+                                    </div>
+
+                                </div>
+
+                                <span class="admin-chart-date">
+                                    {{ label[5:] if label|length >= 10 else label }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+                </div>
+
+                <div class="admin-chart-x-label">
+                    Date (YYYY-MM-DD)
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="admin-chart-message">
+                <span class="admin-chart-empty-icon" aria-hidden="true">▥</span>
+
+                <h3>No check-ins to chart yet</h3>
+
+                <p>
+                    When assessments are submitted and saved,
+                    the daily check-in volume will appear here.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- RISK DISTRIBUTION -->
+
+    <div class="glass side-panel">
+
+        <h2>Risk Distribution</h2>
+
+        <div class="entry-list">
+
+            <div class="entry-card risk-card risk-low">
+                <span class="risk-label">
+                    <span class="risk-dot" aria-hidden="true"></span>
+                    Low Risk
+                </span>
+
+                <strong class="risk-count">
+                    {{ low_risk }}
+                </strong>
+            </div>
+
+            <div class="entry-card risk-card risk-moderate">
+                <span class="risk-label">
+                    <span class="risk-dot" aria-hidden="true"></span>
+                    Moderate Risk
+                </span>
+
+                <strong class="risk-count">
+                    {{ moderate_risk }}
+                </strong>
+            </div>
+
+            <div class="entry-card risk-card risk-high">
+                <span class="risk-label">
+                    <span class="risk-dot" aria-hidden="true"></span>
+                    High Risk
+                </span>
+
+                <strong class="risk-count">
+                    {{ high_risk }}
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INDIVIDUAL STUDENT PERFORMANCE ================= -->
+
+<section id="admin-sos" class="glass chart-panel" style="margin-top: 25px;">
+    <div class="panel-head">
+        <div>
+            <span class="eyebrow">STUDENT ANALYTICS</span>
+
+            <h2>Individual Student Performance</h2>
+
+            <p class="muted">
+                Student-wise wellbeing and assessment overview.
+            </p>
+        </div>
+    </div>
+
+    {% if student_performance %}
+
+        <div style="overflow-x: auto; width: 100%;">
+
+            <table style="
+                width: 100%;
+                min-width: 950px;
+                border-collapse: collapse;
+                text-align: left;
+            ">
+
+                <thead>
+
+                    <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+
+                        <th style="padding: 14px;">Student Name</th>
+
+                        <th style="padding: 14px;">Email</th>
+
+                        <th style="padding: 14px;">Institution / Course</th>
+
+                        <th style="padding: 14px;">Check-ins</th>
+
+                        <th style="padding: 14px;">AI Assessments</th>
+
+                        <th style="padding: 14px;">Latest Mood Risk</th>
+
+                        <th style="padding: 14px;">Latest AI Result</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for student in student_performance %}
+
+                        <tr style="border-bottom: 1px solid rgba(128,128,128,0.15);">
+
+                            <td style="padding: 14px;">
+                                <strong>
+                                    {{ student.name or 'N/A' }}
+                                </strong>
+                            </td>
+
+                            <td style="padding: 14px;">
+                                {{ student.email or 'N/A' }}
+                            </td>
+
+                            <td style="padding: 14px;">
+                                {{ student.institution or 'N/A' }}
+
+                                {% if student.course %}
+                                    <br>
+                                    <small>{{ student.course }}</small>
+                                {% endif %}
+                            </td>
+
+                            <td style="padding: 14px;">
+                                {{ student.total_checkins }}
+                            </td>
+
+                            <td style="padding: 14px;">
+                                {{ student.total_assessments }}
+                            </td>
+
+                            <td style="padding: 14px;">
+                                {{ student.latest_mood_risk or 'N/A' }}
+                            </td>
+
+                            <td style="padding: 14px;">
+                                {{ student.latest_ai_result or 'N/A' }}
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="admin-chart-message">
+
+            <span class="admin-chart-empty-icon" aria-hidden="true">▤</span>
+
+            <h3>No student records available</h3>
+
+            <p>
+                Individual student performance will appear here
+                when student records are available.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- ================= CHART BAR HEIGHT SCRIPT ================= -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bars = document.querySelectorAll(".admin-chart-bar");
+
+    bars.forEach(function (bar) {
+
+        const height = Number(bar.getAttribute("data-height"));
+
+        if (Number.isFinite(height) && height >= 0) {
+            bar.style.height = height + "px";
+        }
+
+    });
+
+});
+</script>
+<!-- ================= SOS ALERT MONITORING ================= -->
+
+<section class="glass chart-panel" style="margin-top: 25px;">
+
+    <div class="panel-head">
+        <div>
+            <span class="eyebrow">EMERGENCY MONITORING</span>
+            <h2>SOS Alert Monitoring</h2>
+            <p class="muted">
+                Monitor emergency alerts triggered by students
+                and manage alert response status.
+            </p>
+        </div>
+    </div>
+
+    {% if admin_alerts %}
+
+        <div style="overflow-x: auto; width: 100%;">
+
+            <table style="
+                width: 100%;
+                min-width: 1000px;
+                border-collapse: collapse;
+                text-align: left;
+            ">
+
+                <thead>
+
+                    <tr style="border-bottom: 1px solid rgba(128,128,128,0.3);">
+
+                        <th style="padding: 14px;">Student</th>
+
+                        <th style="padding: 14px;">Emergency Contact</th>
+
+                        <th style="padding: 14px;">Alert Time</th>
+
+                        <th style="padding: 14px;">Email Status</th>
+
+                        <th style="padding: 14px;">Admin Status</th>
+
+                        <th style="padding: 14px;">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for alert in admin_alerts %}
+
+                        <tr style="border-bottom: 1px solid rgba(128,128,128,0.15);">
+
+                            <!-- STUDENT DETAILS -->
+
+                            <td style="padding: 14px; vertical-align: top;">
+
+                                <strong>
+                                    {{ alert.student_name }}
+                                </strong>
+
+                                <br>
+
+                                <small class="muted">
+                                    {{ alert.student_email }}
+                                </small>
+
+                            </td>
+
+
+                            <!-- EMERGENCY CONTACT -->
+
+                            <td style="padding: 14px; vertical-align: top;">
+
+                                <strong>
+                                    {{ alert.contact_name }}
+                                </strong>
+
+                                <br>
+
+                                <small>
+                                    {{ alert.contact_phone }}
+                                </small>
+
+                                <br>
+
+                                <small class="muted">
+                                    {{ alert.contact_email }}
+                                </small>
+
+                            </td>
+
+
+                            <!-- ALERT TIME -->
+
+                            <td style="padding: 14px; vertical-align: top;">
+
+                                <small>
+                                    {{ alert.created_at }}
+                                </small>
+
+                            </td>
+
+
+                            <!-- EMAIL DELIVERY STATUS -->
+
+                            <td style="padding: 14px; vertical-align: top;">
+
+                                {% if alert.email_status == "EMAIL_SENT" %}
+
+                                    <span style="
+                                        color: #16a34a;
+                                        font-weight: 600;
+                                    ">
+                                        Email Sent
+                                    </span>
+
+                                {% elif alert.email_status == "FAILED" %}
+
+                                    <span style="
+                                        color: #dc2626;
+                                        font-weight: 600;
+                                    ">
+                                        Failed
+                                    </span>
+
+                                {% else %}
+
+                                    <span>
+                                        {{ alert.email_status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ADMIN RESPONSE STATUS -->
+
+                            <td style="padding: 14px; vertical-align: top;">
+
+                                {% if alert.admin_status == "Resolved" %}
+
+                                    <span style="
+                                        color: #16a34a;
+                                        font-weight: 600;
+                                    ">
+                                        Resolved
+                                    </span>
+
+                                {% elif alert.admin_status == "Acknowledged" %}
+
+                                    <span style="
+                                        color: #d97706;
+                                        font-weight: 600;
+                                    ">
+                                        Acknowledged
+                                    </span>
+
+                                {% else %}
+
+                                    <span style="
+                                        color: #dc2626;
+                                        font-weight: 600;
+                                    ">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                                {% if alert.updated_at %}
+                                    <br>
+                                    <small class="muted">
+                                        Updated: {{ alert.updated_at }}
+                                    </small>
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ADMIN ACTIONS -->
+
+                            <td style="padding: 14px; vertical-align: top;">
+
+                                {% if alert.admin_status != "Resolved" %}
+
+                                    <div style="
+                                        display: flex;
+                                        flex-direction: column;
+                                        gap: 8px;
+                                        min-width: 120px;
+                                    ">
+
+                                        {% if alert.admin_status != "Acknowledged" %}
+
+                                            <form
+                                                method="POST"
+                                                action="{{ url_for('admin_update_alert', alert_id=alert.id) }}">
+
+                                                <input
+                                                    type="hidden"
+                                                    name="action"
+                                                    value="acknowledge">
+
+                                                <button
+                                                    type="submit"
+                                                    class="btn"
+                                                    style="width: 100%;">
+
+                                                    Acknowledge
+
+                                                </button>
+
+                                            </form>
+
+                                        {% endif %}
+
+
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for('admin_update_alert', alert_id=alert.id) }}">
+
+                                            <input
+                                                type="hidden"
+                                                name="action"
+                                                value="resolve">
+
+                                            <button
+                                                type="submit"
+                                                class="btn primary"
+                                                style="width: 100%;">
+
+                                                Resolve
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <span class="muted">
+                                        No further action
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- ALERT MESSAGE DETAILS -->
+
+                        {% if alert.message %}
+
+                            <tr style="border-bottom: 1px solid rgba(128,128,128,0.15);">
+
+                                <td colspan="6" style="padding: 14px;">
+
+                                    <details>
+
+                                        <summary style="cursor: pointer; font-weight: 600;">
+                                            View alert details
+                                        </summary>
+
+                                        <div style="
+                                            margin-top: 12px;
+                                            padding: 14px;
+                                            border-radius: 12px;
+                                            background: rgba(128,128,128,0.08);
+                                            white-space: pre-wrap;
+                                        ">{{ alert.message }}</div>
+
+                                    </details>
+
+                                </td>
+
+                            </tr>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="admin-chart-message">
+
+            <span class="admin-chart-empty-icon" aria-hidden="true">!</span>
+
+            <h3>No SOS alerts recorded</h3>
+
+            <p>
+                Emergency alerts triggered by students will appear here
+                when they are submitted.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+<!-- ================= END SOS ALERT MONITORING ================= -->
+
+{% endblock %}

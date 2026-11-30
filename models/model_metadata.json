@@ -1,0 +1,74 @@
+{
+    "project": "NeuroShield Hub",
+    "target": "Stress_Level",
+    "excluded_columns": [
+        "Stress_Score",
+        "Stress_Level"
+    ],
+    "input_features": [
+        "Age",
+        "Gender",
+        "Study_Hours",
+        "Class_Attendance",
+        "Tuition",
+        "Exam_Frequency",
+        "Assignment_Load",
+        "Sleep_Hours",
+        "Physical_Exercise",
+        "Social_Media_Use",
+        "Screen_Time",
+        "Family_Income_Level",
+        "Peer_Pressure",
+        "Family_Support",
+        "Anxiety_Level",
+        "University_Type"
+    ],
+    "numeric_features": [
+        "Age",
+        "Study_Hours",
+        "Class_Attendance",
+        "Exam_Frequency",
+        "Assignment_Load",
+        "Sleep_Hours",
+        "Social_Media_Use",
+        "Screen_Time",
+        "Peer_Pressure",
+        "Family_Support",
+        "Anxiety_Level"
+    ],
+    "categorical_features": [
+        "Gender",
+        "Tuition",
+        "Physical_Exercise",
+        "Family_Income_Level",
+        "University_Type"
+    ],
+    "classes": [
+        "High",
+        "Low",
+        "Medium"
+    ],
+    "training_rows": 2400,
+    "testing_rows": 600,
+    "random_state": 42,
+    "selected_model": "Logistic Regression",
+    "selection_metric": "macro_f1",
+    "best_test_metrics": {
+        "model": "Logistic Regression",
+        "accuracy": 0.9883,
+        "macro_f1": 0.9788
+    },
+    "all_test_results": [
+        {
+            "model": "Logistic Regression",
+            "accuracy": 0.9883,
+            "macro_f1": 0.9788
+        },
+        {
+            "model": "Random Forest",
+            "accuracy": 0.825,
+            "macro_f1": 0.7404
+        }
+    ],
+    "warning": "Stress_Level is derived from Stress_Score. Stress_Score was excluded from model inputs, but other features may contribute to the score calculation. Performance measures prediction of dataset labels, not clinically validated stress diagnosis."
+}

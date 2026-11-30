@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}NeuroShield Hub{% endblock %}
+
+{% block content %}
+<section class="page-enter hero hero-clean">
+    <div class="hero-copy glass">
+        <span class="eyebrow">PRIVATE STUDENT WELLNESS SUPPORT</span>
+        <h1>Check in with yourself, track your wellbeing, and get calm guidance for difficult days.</h1>
+        <p>
+            NeuroShield Hub is a student-focused wellness platform that helps you reflect on stress, sleep,
+            energy, mood, and focus in a private and supportive environment.
+        </p>
+
+        <div class="hero-actions">
+            {% if user %}
+                <a class="btn primary" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+                <a class="btn secondary" href="{{ url_for('assessment') }}">Start Check-In</a>
+            {% else %}
+                <a class="btn primary" href="{{ url_for('register') }}">Create Account</a>
+                <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </div>
+
+        <div class="stat-grid">
+            <div class="mini-card">
+                <span>Support Flow</span>
+                <strong>{{ stats.care_flow }}</strong>
+            </div>
+            <div class="mini-card">
+                <span>Privacy Mode</span>
+                <strong>{{ stats.support_mode }}</strong>
+            </div>
+            <div class="mini-card">
+                <span>Focus</span>
+                <strong>{{ stats.wellness_mode }}</strong>
+            </div>
+            <div class="mini-card">
+                <span>Model Quality</span>
+                <strong>{{ stats.model_accuracy }}%</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-visual glass">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=88" alt="Wellness interface illustration">
+    </div>
+</section>
+
+<section class="feature-grid">
+    <article class="glass feature-card with-image">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=85" alt="Dashboard preview">
+        <h3>Daily Emotional Check-In</h3>
+        <p>Track how you feel through guided questions around stress, sleep, focus, social connection, and mood.</p>
+    </article>
+
+    <article class="glass feature-card with-image">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=85" alt="AI support chatbot">
+        <h3>Supportive Guidance</h3>
+        <p>Receive simple next-step suggestions that help you calm down, recover, and build a healthier routine.</p>
+    </article>
+
+    <article class="glass feature-card with-image">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85" alt="Resources panel">
+        <h3>Private Progress Tracking</h3>
+        <p>Review how your wellbeing changes over time using a clean dashboard and personal trend view.</p>
+    </article>
+
+    <article class="glass feature-card with-image">
+        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=85" alt="Student wellness illustration">
+        <h3>Built for Students</h3>
+        <p>Designed around academic pressure, burnout, deadlines, low energy, and emotional overload in student life.</p>
+    </article>
+</section>
+
+<section class="dual-section">
+    <div class="glass panel panel-with-image">
+        <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85" alt="Useful support illustration">
+        </div>
+        <div>
+            <h2>What makes it useful</h2>
+            <ul class="clean-list">
+                <li>Simple daily check-ins</li>
+                <li>Clear wellbeing history</li>
+                <li>Gentle action-based recommendations</li>
+                <li>Private and student-focused design</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="glass panel api-widget panel-with-image">
+        <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=85" alt="Motivation illustration">
+        </div>
+        <div>
+            <h2>Today's reminder</h2>
+            <p id="quoteBox">Loading a calm reminder...</p>
+            <button class="btn secondary" onclick="loadQuote()">Refresh</button>
+        </div>
+    </div>
+</section>
+{% endblock %}

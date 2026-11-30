@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Chatbot • NeuroShield Hub{% endblock %}
+
+{% block content %}
+<section class="auth-shell glass chatbot-layout fade-up">
+    <div class="chatbot-image-side floating-card">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=85" alt="Chatbot support illustration">
+    </div>
+
+    <div>
+        <div class="form-head">
+            <span class="eyebrow">AI SUPPORT CHAT</span>
+            <h1>Talk to the wellness assistant</h1>
+            <p>Share how you feel and receive a calm, supportive response.</p>
+        </div>
+
+        <form method="POST" class="form-grid auth-grid">
+            <div class="field full-span">
+                <label>Your Message</label>
+                <textarea name="message" rows="5" placeholder="I feel stressed about exams and cannot focus...">{{ user_message }}</textarea>
+            </div>
+            <div class="full-span">
+                <button type="submit" class="btn primary animated-btn">Send</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="glass bot-reply fade-up">
+            <h3>{{ result.title }}</h3>
+            <p><strong>Support:</strong> {{ result.reply }}</p>
+            <p><strong>Quick Tip:</strong> {{ result.tip }}</p>
+            <p><strong>Next Step:</strong> {{ result.cta }}</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

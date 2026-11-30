@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login • NeuroShield Hub{% endblock %}
+
+{% block content %}
+
+<section class="page-enter auth-shell glass">
+
+  <div class="form-head">
+
+    <span class="eyebrow">ADMIN PORTAL</span>
+
+    <h1>Administrator Login</h1>
+
+    <p>
+      Sign in separately to access institution-wide analytics
+      and student performance.
+    </p>
+
+  </div>
+
+  <form method="POST" class="form-grid auth-grid">
+
+    <div class="field full-span">
+
+      <label for="email">Admin Email</label>
+
+      <input
+        id="email"
+        type="email"
+        name="email"
+        autocomplete="username"
+        required
+        placeholder="Enter administrator email">
+
+    </div>
+
+    <div class="field full-span">
+
+      <label for="password">Password</label>
+
+      <input
+        id="password"
+        type="password"
+        name="password"
+        autocomplete="current-password"
+        required
+        placeholder="Enter administrator password">
+
+    </div>
+
+    <div class="full-span">
+
+      <button type="submit" class="btn primary">
+        Log in to Admin Portal
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+
+{% endblock %}

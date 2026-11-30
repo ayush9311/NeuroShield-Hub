@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Assessment • NeuroShield Hub{% endblock %}
+
+{% block content %}
+<section class="page-enter form-shell glass">
+    <div class="form-head">
+        <span class="eyebrow">DAILY CHECK-IN</span>
+        <h1>How are you feeling today?</h1>
+        <p>Complete this short wellbeing check-in to understand your current emotional state.</p>
+    </div>
+
+    <form method="POST" class="form-grid">
+        <div class="field">
+            <label>Mood (1-10)</label>
+            <input type="number" name="mood_score" min="1" max="10" required>
+        </div>
+
+        <div class="field">
+            <label>Stress (1-10)</label>
+            <input type="number" name="stress_score" min="1" max="10" required>
+        </div>
+
+        <div class="field">
+            <label>Sleep Hours</label>
+            <input type="number" step="0.1" name="sleep_hours" min="0" max="14" required>
+        </div>
+
+        <div class="field">
+            <label>Energy (1-10)</label>
+            <input type="number" name="energy_score" min="1" max="10" required>
+        </div>
+
+        <div class="field">
+            <label>Social Connection (1-10)</label>
+            <input type="number" name="social_score" min="1" max="10" required>
+        </div>
+
+        <div class="field">
+            <label>Focus (1-10)</label>
+            <input type="number" name="focus_score" min="1" max="10" required>
+        </div>
+
+        <div class="field full-span">
+            <label>Journal Note</label>
+            <textarea name="journal_text" rows="5" placeholder="Write anything about your day, stress, pressure, emotions, or current thoughts..."></textarea>
+        </div>
+
+        <div class="full-span">
+            <button type="submit" class="btn primary">Submit Check-In</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f1">
+  <meta name="description" content="NeuroShield Hub — private student wellness check-ins, insights and supportive guidance.">
+  <title>{% block title %}NeuroShield Hub{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20261026a') }}">
+</head>
+
+<body>
+
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <!-- ================= NAVIGATION ================= -->
+
+  <header class="navbar">
+
+    <a href="{{ url_for('home') }}" class="brand" aria-label="NeuroShield Hub home">
+
+      <span class="brand-icon">
+        <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+      </span>
+
+      <span class="brand-copy">
+        <strong>NeuroShield <em>Hub</em></strong>
+        <small>STUDENT WELLNESS INTELLIGENCE</small>
+      </span>
+
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="site-navigation"
+      onclick="toggleSiteNavigation()">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </button>
+
+    <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+
+      <a
+        class="{% if request.endpoint == 'home' %}active{% endif %}"
+        href="{{ url_for('home') }}">
+        Home
+      </a>
+
+      <!-- ================= ADMIN NAVIGATION ================= -->
+
+      {% if session.get('admin_logged_in') %}
+
+        <a
+          class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}"
+          href="{{ url_for('admin_dashboard') }}">
+          Admin Dashboard
+        </a>
+
+        <a
+          class="{% if request.endpoint == 'admin_sos' %}active{% endif %}"
+          href="{{ url_for('admin_sos') }}">
+          <i class="fa-solid fa-bell" aria-hidden="true"></i>
+          SOS
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}" class="nav-pill">
+          Log out <span aria-hidden="true">↗</span>
+        </a>
+
+      <!-- ================= STUDENT NAVIGATION ================= -->
+
+      {% elif logged_user %}
+
+        <a
+          class="{% if request.endpoint == 'dashboard' %}active{% endif %}"
+          href="{{ url_for('dashboard') }}">
+          Dashboard
+        </a>
+
+        <a
+          class="{% if request.endpoint == 'assessment' %}active{% endif %}"
+          href="{{ url_for('assessment') }}">
+          Check-in
+        </a>
+
+        <a
+          class="{% if request.endpoint == 'dataset_assessment' %}active{% endif %}"
+          href="{{ url_for('dataset_assessment') }}">
+          AI Assessment
+        </a>
+
+        <a
+          class="{% if request.endpoint == 'calendar_view' %}active{% endif %}"
+          href="{{ url_for('calendar_view') }}">
+          History
+        </a>
+
+        <a
+          class="{% if request.endpoint == 'chatbot' %}active{% endif %}"
+          href="{{ url_for('chatbot') }}">
+          AI Support
+        </a>
+
+        <a
+          class="{% if request.endpoint == 'resources' %}active{% endif %}"
+          href="{{ url_for('resources') }}">
+          Resources
+        </a>
+
+        <a
+          class="{% if request.endpoint == 'about' %}active{% endif %}"
+          href="{{ url_for('about') }}">
+          About
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="nav-pill">
+          Log out <span aria-hidden="true">↗</span>
+        </a>
+
+      <!-- ================= PUBLIC NAVIGATION ================= -->
+
+      {% else %}
+
+        <a href="{{ url_for('admin_login') }}">
+          Admin Portal
+        </a>
+
+        <a
+          class="{% if request.endpoint == 'about' %}active{% endif %}"
+          href="{{ url_for('about') }}">
+          About
+        </a>
+
+        <a href="{{ url_for('login') }}">
+          Log in
+        </a>
+
+        <a href="{{ url_for('register') }}" class="nav-pill">
+          Get started <span aria-hidden="true">↗</span>
+        </a>
+
+      {% endif %}
+
+    </nav>
+
+  </header>
+
+
+  <!-- ================= MAIN CONTENT ================= -->
+
+  <main class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+      {% if messages %}
+
+        <div class="flash-stack" role="status" aria-live="polite">
+
+          {% for category, message in messages %}
+
+            <div class="flash flash-{{ category }}">
+              {{ message }}
+            </div>
+
+          {% endfor %}
+
+        </div>
+
+      {% endif %}
+
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer class="footer">
+
+    <div>
+
+      <span class="footer-mark">
+        <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+      </span>
+
+      <strong>NeuroShield Hub</strong>
+
+      <span class="footer-separator">·</span>
+
+      © {{ current_year }}
+
+    </div>
+
+    <div>
+
+      Student wellbeing, with privacy at the center
+
+      <span class="footer-status">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        Supportive space
+      </span>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script src="{{ url_for('static', filename='js/main.js', v='20261026a') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Resources • NeuroShield Hub{% endblock %}
+
+{% block content %}
+{% set resource_images = [
+  'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85',
+  'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=85',
+  'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85',
+  'https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=1000&q=85'
+] %}
+{% set resource_icons = ['🌿', '📚', '🤝', '🛟'] %}
+<section class="page-enter glass page-head page-head-with-image resources-page-head">
+    <div>
+        <span class="eyebrow">SUPPORT RESOURCES</span>
+        <h1>Helpful support options for difficult days</h1>
+        <p>Small, practical steps can help you find calm, regain focus, connect with people you trust, and plan what to do when things feel overwhelming.</p>
+    </div>
+    <div class="page-head-side resources-head-photo">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85" alt="Warm sunrise over a peaceful green landscape">
+    </div>
+</section>
+
+<section class="feature-grid resources-grid">
+    {% for item in resources %}
+    <article class="glass feature-card with-image resource-card">
+        <div class="resource-photo-wrap">
+            <img src="{{ resource_images[loop.index0 % (resource_images|length)] }}" alt="{{ item.title }} — wellbeing resource photograph" loading="lazy">
+            <span class="resource-icon" aria-hidden="true">{{ resource_icons[loop.index0 % (resource_icons|length)] }}</span>
+        </div>
+        <span class="tag resource-tag">{{ item.type }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.desc }}</p>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

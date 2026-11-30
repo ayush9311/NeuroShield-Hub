@@ -1,0 +1,246 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard • NeuroShield Hub{% endblock %}
+
+{% block content %}
+<section class="page-enter page-head glass page-head-with-image">
+    <div>
+        <span class="eyebrow">YOUR WELLBEING DASHBOARD</span>
+        <h1>Welcome, {{ user.full_name.split()[0] }}</h1>
+        <p>Review your recent check-ins, support plan, and recovery guidance.</p>
+    </div>
+
+    <div class="page-head-side">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=85"
+             alt="Dashboard wellness visual">
+        <a href="{{ url_for('assessment') }}" class="btn primary">
+            New Check-In
+        </a>
+    </div>
+</section>
+
+<section class="summary-grid">
+    <div class="glass summary-card">
+        <span>Total Check-Ins</span>
+        <strong>{{ summary.entries }}</strong>
+    </div>
+
+    <div class="glass summary-card">
+        <span>Average Mood</span>
+        <strong>{{ summary.avg_mood }}/10</strong>
+    </div>
+
+    <div class="glass summary-card">
+        <span>High-Stress Days</span>
+        <strong>{{ summary.high_risk_days }}</strong>
+    </div>
+
+    <div class="glass summary-card">
+        <span>Current Streak</span>
+        <strong>{{ summary.streak }} days</strong>
+    </div>
+</section>
+
+<!-- NEW: University Stress AI Assessment -->
+<section class="glass lower-gap" style="padding: 28px;">
+    <div style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+    ">
+        <div style="flex: 1; min-width: 240px;">
+            <span class="eyebrow">MACHINE LEARNING FEATURE</span>
+
+            <h2>University Stress Assessment</h2>
+
+            <p class="muted">
+                Explore how academic workload, sleep, study habits,
+                lifestyle, and other factors relate to a stress category
+                predicted by our university student dataset model.
+            </p>
+
+            <p class="muted" style="font-size: 12px;">
+                Educational wellness information only, not a medical diagnosis.
+            </p>
+
+            <a href="{{ url_for('dataset_assessment') }}"
+               class="btn primary">
+                <span aria-hidden="true">🧠</span>
+                Start University Stress AI →
+            </a>
+        </div>
+
+        <div style="
+            flex: 0 0 110px;
+            font-size: 64px;
+            text-align: center;
+        " aria-hidden="true">
+            🧠
+        </div>
+    </div>
+</section>
+
+{% if latest_label == "High" %}
+<section class="glass sos-banner">
+    <div>
+        <h2>High Stress Alert</h2>
+        <p>
+            Your latest check-in suggests you may need active support today.
+            Please avoid isolation and use the SOS page if needed.
+        </p>
+    </div>
+
+    <div class="banner-side">
+        <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=1000&q=85"
+             alt="SOS support visual">
+        <a href="{{ url_for('sos') }}" class="btn primary">
+            Open SOS Support
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<section class="dashboard-grid">
+    <div class="glass chart-panel">
+        <div class="panel-head">
+            <div>
+                <h2>Your Wellbeing Trends</h2>
+                <p class="muted">Mood, stress, and energy over time.</p>
+            </div>
+            <span class="tag">Private Progress</span>
+        </div>
+
+        <canvas id="trendChart"></canvas>
+    </div>
+
+    <div class="glass side-panel">
+        <div class="side-panel-visual">
+            <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85"
+                 alt="Support plan illustration">
+        </div>
+
+        <h2>Weather Wellness Widget</h2>
+
+        <input type="text"
+               id="cityInput"
+               placeholder="Enter city (Delhi, Mumbai...)"
+               class="input-box">
+
+        <button onclick="loadWeather()" class="btn secondary">
+            Check Weather
+        </button>
+
+        <p id="weatherStatus">Checking live weather...</p>
+
+        <div id="weatherData" style="display:none;">
+            <p id="weatherCity"></p>
+            <p>🌡 Temperature: <strong id="weatherTemp"></strong></p>
+            <p>💨 Wind: <strong id="weatherWind"></strong></p>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-grid lower-gap">
+    <div class="glass insight-panel with-top-image">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=85"
+             alt="Recommendation illustration"
+             class="section-top-image">
+
+        <h2>Recommended Next Step</h2>
+
+        {% if insight %}
+            <p>{{ insight }}</p>
+        {% else %}
+            <p>
+                No check-ins yet. Complete your first assessment
+                to get a recommendation.
+            </p>
+        {% endif %}
+    </div>
+
+    <div class="glass history-panel with-top-image">
+        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=85"
+             alt="Check-in history illustration"
+             class="section-top-image">
+
+        <h2>Recent Check-Ins</h2>
+
+        {% if entries %}
+            <div class="entry-list">
+                {% for entry in entries %}
+                <div class="entry-card">
+                    <div class="entry-top">
+                        <strong>{{ entry.risk_label }} Risk</strong>
+                        <span class="tag tag-{{ entry.risk_style }}">
+                            {{ entry.created_at[:10] }}
+                        </span>
+                    </div>
+
+                    <div class="entry-meta">
+                        <span>Mood: {{ entry.mood_score }}/10</span>
+                        <span>Stress: {{ entry.stress_score }}/10</span>
+                        <span>Energy: {{ entry.energy_score }}/10</span>
+                        <span>Sleep: {{ entry.sleep_hours }} hrs</span>
+                    </div>
+
+                    {% if entry.journal_text %}
+                        <p class="journal-preview">
+                            {{ entry.journal_text }}
+                        </p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">
+                Your recent check-ins will appear here after your first assessment.
+            </p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="glass recovery-panel lower-gap">
+    <div class="panel-head">
+        <div>
+            <h2>Smart Recovery Plan</h2>
+            <p class="muted">
+                A simple structured plan for today based on your latest state.
+            </p>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=85"
+             alt="Recovery plan illustration"
+             class="mini-side-image">
+    </div>
+
+    {% if latest_plan %}
+    <div class="recovery-grid">
+        <div class="recovery-card">
+            <h3>Morning</h3>
+            <p>{{ latest_plan.morning }}</p>
+        </div>
+
+        <div class="recovery-card">
+            <h3>Afternoon</h3>
+            <p>{{ latest_plan.afternoon }}</p>
+        </div>
+
+        <div class="recovery-card">
+            <h3>Evening</h3>
+            <p>{{ latest_plan.evening }}</p>
+        </div>
+
+        <div class="recovery-card">
+            <h3>Night</h3>
+            <p>{{ latest_plan.night }}</p>
+        </div>
+    </div>
+    {% else %}
+    <p class="muted">
+        Complete a check-in to generate your personalized recovery plan.
+    </p>
+    {% endif %}
+</section>
+{% endblock %}

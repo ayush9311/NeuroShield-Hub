@@ -1,0 +1,360 @@
+
+{% extends "base.html" %}
+{% set form_data = form_data|default({}, true) %}
+{% block title %}AI Stress Assessment | NeuroShield Hub{% endblock %}
+{% block content %}
+<div class="dataset-page page-enter">
+    <section class="dataset-hero">
+        <div class="dataset-art-mark" aria-hidden="true"><span>✳</span><span>♡</span><span>✦</span></div>
+        <span class="eyebrow">Student wellness · ML assessment</span>
+        <h1>University Stress Assessment</h1>
+        <p>
+            Understand the patterns in your academic routine. Complete
+            the assessment to receive a stress category predicted by
+            our machine-learning model trained on a university student dataset.
+        </p>
+        <div class="disclaimer">
+            <strong>Important:</strong> This tool provides educational
+            wellness information, not a medical diagnosis. Your submitted
+            answers are saved to your account's assessment history.
+        </div>
+    </section>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    <div class="dataset-layout">
+        <div class="main-column">
+            <section class="dataset-card">
+                <div class="section-heading">
+                    <div class="heading-icon">📋</div>
+                    <div>
+                        <h2>Assessment questionnaire</h2>
+                        <p class="section-subtitle">
+                            Fill in all fields using the same scales as the training dataset.
+                        </p>
+                    </div>
+                </div>
+
+                <form method="POST">
+                    <div class="fields">
+                        <div class="field">
+                            <label for="Age">Age</label>
+                            <input id="Age" name="Age" type="number" min="16" max="100"
+                                   value="{{ form_data.get('Age', 21) }}" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="Gender">Gender</label>
+                            <select id="Gender" name="Gender" required>
+                                {% for option in ['Male', 'Female'] %}
+                                <option value="{{ option }}"
+                                    {% if form_data.get('Gender', 'Male') == option %}selected{% endif %}>
+                                    {{ option }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Study_Hours">Study hours per day</label>
+                            <input id="Study_Hours" name="Study_Hours" type="number"
+                                   min="0" max="24" step="0.5"
+                                   value="{{ form_data.get('Study_Hours', 5) }}" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="Class_Attendance">Class attendance (%)</label>
+                            <input id="Class_Attendance" name="Class_Attendance"
+                                   type="number" min="0" max="100" step="0.1"
+                                   value="{{ form_data.get('Class_Attendance', 75) }}" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="Tuition">Private tuition</label>
+                            <select id="Tuition" name="Tuition" required>
+                                {% for option in ['No', 'Yes'] %}
+                                <option value="{{ option }}"
+                                    {% if form_data.get('Tuition', 'No') == option %}selected{% endif %}>
+                                    {{ option }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Exam_Frequency">Exam frequency</label>
+                            <input id="Exam_Frequency" name="Exam_Frequency" type="number"
+                                   min="0" step="1"
+                                   value="{{ form_data.get('Exam_Frequency', 4) }}" required>
+                            <p class="field-hint">Use the dataset's original scale.</p>
+                        </div>
+
+                        <div class="field">
+                            <label for="Assignment_Load">Assignment load</label>
+                            <input id="Assignment_Load" name="Assignment_Load" type="number"
+                                   min="0" step="1"
+                                   value="{{ form_data.get('Assignment_Load', 5) }}" required>
+                            <p class="field-hint">Use the dataset's original scale.</p>
+                        </div>
+
+                        <div class="field">
+                            <label for="Sleep_Hours">Sleep per night (hours)</label>
+                            <input id="Sleep_Hours" name="Sleep_Hours" type="number"
+                                   min="0" max="24" step="0.5"
+                                   value="{{ form_data.get('Sleep_Hours', 7) }}" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="Physical_Exercise">Physical exercise</label>
+                            <select id="Physical_Exercise" name="Physical_Exercise" required>
+                                {% for option in ['Yes', 'No'] %}
+                                <option value="{{ option }}"
+                                    {% if form_data.get('Physical_Exercise', 'Yes') == option %}selected{% endif %}>
+                                    {{ option }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Social_Media_Use">Social media use</label>
+                            <input id="Social_Media_Use" name="Social_Media_Use"
+                                   type="number" min="0" step="1"
+                                   value="{{ form_data.get('Social_Media_Use', 5) }}" required>
+                            <p class="field-hint">Use the dataset's original scale.</p>
+                        </div>
+
+                        <div class="field">
+                            <label for="Screen_Time">Daily screen time</label>
+                            <input id="Screen_Time" name="Screen_Time" type="number"
+                                   min="0" step="1"
+                                   value="{{ form_data.get('Screen_Time', 6) }}" required>
+                            <p class="field-hint">Use the dataset's original scale.</p>
+                        </div>
+
+                        <div class="field">
+                            <label for="Family_Income_Level">Family income level</label>
+                            <select id="Family_Income_Level" name="Family_Income_Level" required>
+                                {% for option in ['Low', 'Medium', 'High'] %}
+                                <option value="{{ option }}"
+                                    {% if form_data.get('Family_Income_Level', 'Medium') == option %}selected{% endif %}>
+                                    {{ option }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Peer_Pressure">Peer pressure</label>
+                            <input id="Peer_Pressure" name="Peer_Pressure" type="number"
+                                   min="0" step="1"
+                                   value="{{ form_data.get('Peer_Pressure', 4) }}" required>
+                            <p class="field-hint">Use the dataset's original scale.</p>
+                        </div>
+
+                        <div class="field">
+                            <label for="Family_Support">Family support</label>
+                            <input id="Family_Support" name="Family_Support" type="number"
+                                   min="0" step="1"
+                                   value="{{ form_data.get('Family_Support', 6) }}" required>
+                            <p class="field-hint">Use the dataset's original scale.</p>
+                        </div>
+
+                        <div class="field">
+                            <label for="Anxiety_Level">Anxiety level</label>
+                            <input id="Anxiety_Level" name="Anxiety_Level" type="number"
+                                   min="0" step="1"
+                                   value="{{ form_data.get('Anxiety_Level', 4) }}" required>
+                            <p class="field-hint">Use the dataset's original scale.</p>
+                        </div>
+
+                        <div class="field">
+                            <label for="University_Type">University type</label>
+                            <select id="University_Type" name="University_Type" required>
+                                {% for option in ['National University', 'Private University'] %}
+                                <option value="{{ option }}"
+                                    {% if form_data.get('University_Type', 'National University') == option %}selected{% endif %}>
+                                    {{ option }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit">Analyze my assessment →</button>
+                        <p class="form-note">
+                            Your answers are processed by the existing model and
+                            saved to your assessment history.
+                        </p>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <aside class="sidebar">
+            {% if result %}
+            <section class="dataset-card result-card" aria-live="polite">
+                <span class="result-label">Assessment complete</span>
+                <h3>{{ result.label }} stress category</h3>
+                <p class="result-description">
+                    This is the category predicted from the information you submitted.
+                </p>
+
+                <div class="probability-box">
+                    <div class="probability-number">{{ result.probability }}%</div>
+                    <div class="probability-caption">
+                        Model-estimated probability for this category
+                    </div>
+                </div>
+
+                <h2 style="font-size:16px; margin-top:25px;">
+                    Category probabilities
+                </h2>
+
+
+{% if result and result.get('probability') is not none %}
+    {% set bar_width = result.get('probability')|float %}
+
+    {% if bar_width < 0 %}
+        {% set bar_width = 0 %}
+    {% elif bar_width > 100 %}
+        {% set bar_width = 100 %}
+    {% endif %}
+
+    <div class="probability-item">
+        <div class="probability-header">
+            <span>{{ result.get('label', 'Predicted stress level') }}</span>
+            <span>{{ bar_width }}%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 data-width="{{ bar_width }}">
+            </div>
+        </div>
+    </div>
+{% else %}
+    <p>Prediction confidence is not available.</p>
+{% endif %}
+
+                <div class="result-disclaimer">
+                    Model probabilities are not a clinically validated measure
+                    of your actual stress level. If stress is affecting your
+                    daily life, consider speaking with a qualified counselor
+                    or healthcare professional.
+                </div>
+            </section>
+            {% else %}
+            <section class="dataset-card info-card">
+                <div class="section-heading">
+                    <div class="heading-icon">🧠</div>
+                    <div>
+                        <h2>Your assessment</h2>
+                        <p class="section-subtitle">
+                            Your result will appear here after analysis.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-symbol">📊</div>
+                    <div>
+                        <strong>Data-based prediction</strong>
+                        <p>The model predicts a category from your submitted responses.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-symbol">🔒</div>
+                    <div>
+                        <strong>Assessment history</strong>
+                        <p>Your submitted results are stored in your account history.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-symbol">💙</div>
+                    <div>
+                        <strong>Wellness first</strong>
+                        <p>Use the result as a reflection tool, not as a diagnosis.</p>
+                    </div>
+                </div>
+            </section>
+            {% endif %}
+
+            <section class="dataset-card info-card">
+                <div class="section-heading">
+                    <div class="heading-icon">💡</div>
+                    <div>
+                        <h2>Healthy study habits</h2>
+                        <p class="section-subtitle">A few practical habits to consider.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-symbol">🌙</div>
+                    <div>
+                        <strong>Maintain a sleep routine</strong>
+                        <p>Try to keep a consistent sleep and wake-up time.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-symbol">⏱️</div>
+                    <div>
+                        <strong>Take regular breaks</strong>
+                        <p>Break large study tasks into manageable sessions.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-symbol">🚶</div>
+                    <div>
+                        <strong>Make time to move</strong>
+                        <p>Consider short walks or physical activity during the day.</p>
+                    </div>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <section class="dataset-card history-card">
+        <div class="section-heading">
+            <div class="heading-icon">🕘</div>
+            <div>
+                <h2>Your assessment history</h2>
+                <p class="section-subtitle">
+                    Review your most recent dataset-based predictions.
+                </p>
+            </div>
+        </div>
+
+        {% if history %}
+        <div class="history-list">
+            {% for entry in history %}
+            <div class="history-row">
+                <div class="history-main">
+                    <div class="history-category">
+                        {{ entry['predicted_label'] }} stress category
+                    </div>
+                    <div class="history-date">{{ entry['created_at'] }}</div>
+                </div>
+                <div class="history-score">
+                    {{ "%.1f"|format(entry['predicted_probability'] * 100) }}%
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div style="font-size:28px; margin-bottom:10px;">📈</div>
+            <strong>No assessments yet</strong>
+            <p>Your submitted assessment results will appear here.</p>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
