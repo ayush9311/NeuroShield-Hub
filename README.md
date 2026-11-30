@@ -1,75 +1,117 @@
-# NeuroShield Hub — MongoDB Edition
+# NeuroShield Hub 🧠
 
-NeuroShield Hub is a Flask-based student wellness intelligence platform with a premium dashboard, daily wellbeing check-ins, machine-learning stress assessment, SOS support, weather integration, charts, and admin analytics.
+**A Student Wellness & Mental Health Support Platform**
 
-## Technology Stack
+NeuroShield Hub is a web-based student wellness platform designed to support emotional well-being through mood tracking, stress assessment, personalized insights, interactive dashboards, and emergency support features. It combines Flask, MongoDB, and machine learning to provide a centralized platform for monitoring and understanding student wellness.
 
-- **Backend:** Python + Flask
-- **Database:** MongoDB / MongoDB Atlas
-- **Machine Learning:** Scikit-learn
-- **Frontend:** HTML, CSS, JavaScript, Jinja2
-- **Charts:** Chart.js
-- **External API:** Open-Meteo weather API
-- **Email:** Yagmail/Gmail for optional SOS alerts
+---
 
-## Database upgrade
+## ✨ Features
 
-The application has been migrated from **SQLite to MongoDB**. There is no SQLite database connection in `app.py`.
+- **User Authentication:** Secure student registration and login.
+- **Daily Wellness Check-ins:** Record mood and wellness indicators for ongoing self-monitoring.
+- **Machine Learning Insights:** Analyze wellness inputs and provide risk-related insights using a machine learning model.
+- **Stress Assessment:** Assess stress-related factors through a dataset-based assessment system.
+- **Interactive Dashboard:** Visualize wellness history, assessment results, trends, and insights.
+- **Calendar & History:** Review and track previous wellness entries.
+- **AI Support Chatbot:** Interactive chatbot interface for supportive conversations.
+- **Wellness Resources:** Access supportive resources and helpful information.
+- **Emergency SOS System:** Send emergency alerts through configured emergency contacts.
+- **Admin Dashboard:** Monitor platform activity, student assessments, and alert records.
+- **Admin SOS Management:** Dedicated admin SOS interface and alert monitoring, including alert acknowledgment and resolution tracking.
 
-MongoDB collections used by the application:
+---
 
-- `users`
-- `mood_entries`
-- `dataset_assessments`
-- `emergency_contacts`
-- `alert_history`
+## 🛠️ Tech Stack
 
-Indexes are created automatically when the application starts.
+| Category | Technologies |
+|---|---|
+| Backend | Python, Flask |
+| Database | MongoDB, PyMongo |
+| Frontend | HTML5, CSS3, JavaScript |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Model Storage | Joblib |
+| Charts | Chart.js |
+| Email Alerts | yagmail |
+| Configuration | python-dotenv |
+| APIs | External APIs for integrated information and supportive content |
 
-## MongoDB configuration
+---
 
-### Option 1 — Local MongoDB
-
-Make sure MongoDB is running locally, then use:
+## 📂 Project Structure
 
 ```text
-MONGODB_URI=mongodb://localhost:27017/
-MONGODB_DB_NAME=neuroshield_hub
+NeuroShield-Hub/
+│
+├── app.py
+├── train_model.py
+├── migrate_sqlite_to_mongodb.py
+├── requirements.txt
+├── run.sh
+├── .env.example
+├── README.md
+│
+├── data/
+│   └── university_student_stress_dataset.csv
+│
+├── models/
+│   ├── model_metadata.json
+│   └── stress_model.joblib
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── main.js
+│   └── img/
+│
+└── templates/
+    ├── about.html
+    ├── admin_dashboard.html
+    ├── admin_login.html
+    ├── assessment.html
+    ├── base.html
+    ├── calendar.html
+    ├── chatbot.html
+    ├── dashboard.html
+    ├── dataset_assessment.html
+    ├── index.html
+    ├── login.html
+    ├── register.html
+    ├── resources.html
+    └── sos.html
 ```
 
-### Option 2 — MongoDB Atlas
+---
 
-Create a MongoDB Atlas cluster and copy its connection string. Set:
+## ⚙️ Installation & Setup
 
-```text
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/
-MONGODB_DB_NAME=neuroshield_hub
-```
-
-Do not commit your real MongoDB password or `.env` file.
-
-## Run in VS Code
-
-### 1. Open the project
+### 1. Clone the repository
 
 ```bash
-cd neuroshield_hub
+git clone https://github.com/ayush9311/NeuroShield-Hub.git
+cd NeuroShield-Hub
 ```
 
-### 2. Create and activate a virtual environment
-
-Windows:
+### 2. Create a virtual environment
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
+python3 -m venv .venv
 ```
 
-macOS/Linux:
+Activate it:
+
+**macOS/Linux:**
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+source .venv/bin/activate
+```
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
 ```
 
 ### 3. Install dependencies
@@ -80,72 +122,100 @@ pip install -r requirements.txt
 
 ### 4. Configure MongoDB
 
-Copy `.env.example` to `.env` and set your MongoDB URI. If you do not use a `.env` loader, export the variables in your terminal before running the application.
+Ensure MongoDB is installed and running locally, or configure a MongoDB connection string.
 
-macOS/Linux:
+Create a `.env` file in the project root based on `.env.example`.
 
-```bash
-export MONGODB_URI="mongodb://localhost:27017/"
-export MONGODB_DB_NAME="neuroshield_hub"
+Configure the following environment variables as applicable:
+
+```env
+MONGODB_URI=mongodb://localhost:27017/
+MONGODB_DB_NAME=neuroshield_hub
+
+NEUROSHIELD_ADMIN_EMAIL=your_admin_email
+NEUROSHIELD_ADMIN_PASSWORD=your_admin_password
+
+NEUROSHIELD_EMAIL_USER=your_email
+NEUROSHIELD_EMAIL_PASS=your_email_app_password
+NEUROSHIELD_FROM_NAME=NeuroShield Hub
 ```
 
-Windows PowerShell:
+> Never commit your `.env` file or expose credentials publicly.
 
-```powershell
-$env:MONGODB_URI="mongodb://localhost:27017/"
-$env:MONGODB_DB_NAME="neuroshield_hub"
-```
-
-### 5. Run
+### 5. Run the application
 
 ```bash
 python app.py
 ```
 
-Open:
+Open your browser and navigate to:
 
 ```text
 http://127.0.0.1:5001
 ```
 
-## Existing project features retained
+---
 
-- User registration and login
-- Secure password hashing
-- Daily wellbeing assessment
-- ML-based Low / Moderate / High risk prediction
-- University student stress dataset assessment
-- Personal dashboard and trend charts
-- Personalized recovery plan
-- Wellness chatbot
-- SOS and emergency contacts
-- Optional emergency email alerts
-- Calendar/history view
-- Admin analytics
-- Live weather widget
-- Premium glassmorphism UI and all existing templates/assets
+## 🧠 Machine Learning
 
-## Migration of an existing SQLite database
+NeuroShield Hub integrates machine learning into its wellness assessment workflow to analyze student inputs and generate assessment-related insights.
 
-If your old project already contains `instance/neuroshield.db` and you need to preserve its users and assessment history, use:
+- Machine learning-based analysis of wellness indicators.
+- Dataset-based stress assessment.
+- Model training and supporting model files.
+- Assessment results integrated into the platform dashboard.
 
-```bash
-python migrate_sqlite_to_mongodb.py
-```
+---
 
-Set `SQLITE_PATH`, `MONGODB_URI`, and `MONGODB_DB_NAME` before running it. The migration script is separate from the application; the main application itself uses MongoDB only.
+## 🗄️ Database
 
-## ML model
+The project uses MongoDB for persistent data storage.
 
-The existing trained model remains under:
+Database: `neuroshield_hub`
 
-```text
-models/stress_model.joblib
-models/model_metadata.json
-```
+The application manages data such as:
 
-The dataset assessment page continues to use the saved pipeline.
+- User accounts
+- Wellness and mood assessment entries
+- Dataset assessment records
+- Emergency contacts
+- SOS alert history
 
-## Important note
+---
 
-This project is for educational/showcase purposes and is not a clinical diagnosis system. High-risk results should be treated as a prompt to seek appropriate human support, not as a medical diagnosis.
+## 🚨 Emergency Support & Admin Monitoring
+
+- Configurable emergency contacts.
+- Email-based emergency alert functionality.
+- SOS alert history tracking.
+- Admin dashboard for monitoring alerts.
+- Alert acknowledgment and resolution status tracking.
+- Separate admin SOS interface.
+
+---
+
+## 🔮 Future Enhancements
+
+- Enhanced personalized wellness recommendations.
+- More advanced analytics and trend visualization.
+- Expanded wellness assessment capabilities.
+- Improved accessibility and responsive design.
+- Additional privacy and security enhancements.
+
+---
+
+## ⚠️ Disclaimer
+
+NeuroShield Hub is an educational and wellness-support project. It is not a substitute for professional medical advice, diagnosis, or treatment. Machine learning assessment outputs should not be interpreted as clinical diagnoses.
+
+---
+
+## 👨‍💻 Author
+
+**Ayush Kumar Singh**
+
+GitHub: [@ayush9311](https://github.com/ayush9311)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository and share feedback.
